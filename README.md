@@ -17,3 +17,5 @@ This is a client-side visual effect. Other players do not automatically see your
 
 
 Build verification: Java 21 / Fabric 1.21.11.
+
+Particle API compatibility fix applied for Fabric 1.21.11.
