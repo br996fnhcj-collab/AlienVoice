@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "alienvoice",
-  "version": "\u0024{version}",
+  "version": "${version}",
   "name": "AlienVoice",
   "description": "Alien player visuals with synchronized Simple Voice Chat mouth animation.",
   "authors": ["yzdmr222l"],
