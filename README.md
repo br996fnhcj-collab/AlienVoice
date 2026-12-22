@@ -14,3 +14,6 @@ Use Java 21 and run `gradle build`. The mod JAR is in `build/libs/`.
 
 ## Notes
 This is a client-side visual effect. Other players do not automatically see your aura unless they also run a compatible mod and a future synchronization feature is added.
+
+
+Build verification: Java 21 / Fabric 1.21.11.
