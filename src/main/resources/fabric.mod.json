@@ -1,22 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "alienvoice",
+  "id": "aura",
   "version": "${version}",
-  "name": "AlienVoice",
-  "description": "Alien player visuals with synchronized Simple Voice Chat mouth animation.",
+  "name": "Aura",
+  "description": "A customizable colored aura around your player.",
   "authors": ["yzdmr222l"],
   "license": "MIT",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
-    "main": ["dev.yzdmr.alienvoice.AlienVoiceMod"],
-    "client": ["dev.yzdmr.alienvoice.client.AlienVoiceClient"],
-    "voicechat": ["dev.yzdmr.alienvoice.voice.AlienVoicePlugin"]
+    "client": ["dev.yzdmr.aura.AuraClient"]
   },
   "depends": {
     "fabricloader": ">=0.18.0",
     "minecraft": "~1.21.11",
     "java": ">=21",
-    "fabric-api": "*",
-    "voicechat_api": ">=2.6.20"
+    "fabric-api": "*"
   }
 }
