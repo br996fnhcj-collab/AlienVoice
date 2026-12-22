@@ -21,3 +21,5 @@ Build verification: Java 21 / Fabric 1.21.11.
 Particle API compatibility fix applied for Fabric 1.21.11.
 
 Using the public particle spawn overload compatible with 1.21.11.
+
+Particle spawning now uses MinecraftClient particle manager.
