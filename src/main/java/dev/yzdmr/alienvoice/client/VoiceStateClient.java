@@ -3,8 +3,8 @@ package dev.yzdmr.alienvoice.client;
 import net.minecraft.client.Minecraft;
 
 public final class VoiceStateClient {
-    private static boolean speaking;
-    private static long lastVoiceAt;
+    private static volatile boolean speaking;
+    private static volatile long lastVoiceAt;
 
     private VoiceStateClient() {}
 
