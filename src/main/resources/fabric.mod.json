@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "alienvoice",
+  "version": "\u0024{version}",
+  "name": "AlienVoice",
+  "description": "Alien player visuals with synchronized Simple Voice Chat mouth animation.",
+  "authors": ["yzdmr222l"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.yzdmr.alienvoice.AlienVoiceMod"],
+    "client": ["dev.yzdmr.alienvoice.client.AlienVoiceClient"],
+    "voicechat": ["dev.yzdmr.alienvoice.voice.AlienVoicePlugin"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "voicechat_api": ">=2.6.20"
+  }
+}
