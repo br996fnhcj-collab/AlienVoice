@@ -36,8 +36,8 @@ public final class AuraClient implements ClientModInitializer {
                 double x = player.getX() + Math.cos(angle) * radius;
                 double z = player.getZ() + Math.sin(angle) * radius;
                 double y = player.getY() + 0.18 + ((i * 37 + tick * 3) % 175) / 100.0;
-                client.world.addParticle(x, y, z,
-                        Math.cos(angle) * 0.006, Math.sin(angle) * 0.006, effect);
+                client.particleManager.addParticle(effect, x, y, z,
+                        Math.cos(angle) * 0.006, 0.012, Math.sin(angle) * 0.006);
             }
         });
     }
