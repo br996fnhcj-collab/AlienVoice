@@ -1,27 +1,24 @@
 # AlienVoice
 
-A Fabric mod project for Minecraft Java 1.21.11.
+Fabric mod project for Minecraft Java 1.21.11.
 
-## Goal
+## Features implemented in source
+- Simple Voice Chat client microphone activity detection (audio levels only; no recording or storage).
+- Local speaking state with a short release delay to reduce mouth flicker.
+- Client-to-server speaking-state packets.
+- Server-authoritative player identity: the server uses the sender's actual player entity ID.
+- Server broadcast so other modded clients receive the speaking state.
+- Heartbeats and server/client timeouts to recover from lost stop packets and disconnects.
 
-Alien-style player appearance with a mouth that animates while the player speaks through Simple Voice Chat. The intended final behavior includes synchronized speaking states so other players can see the animation too.
-
-## Development status
-
-This repository currently contains the Fabric/Loom project setup and the Simple Voice Chat API microphone-level detector. The 3D alien player renderer, network synchronization, and final in-game verification are still in development. Do not treat the current source snapshot as a finished playable mod.
+## In progress
+- The custom 3D alien player model and mouth geometry/animation are not yet implemented.
+- In-game multiplayer verification is still required.
 
 ## Requirements
-
 - Minecraft Java 1.21.11
-- Fabric Loader
-- Fabric API
-- Simple Voice Chat for Fabric (matching Minecraft version)
-- Java 21 for building
+- Fabric Loader and Fabric API
+- Simple Voice Chat for Fabric, matching Minecraft 1.21.11
+- Java 21 to build
 
 ## Build
-
-Run `gradle build`. The mod JAR will be created in `build/libs/`.
-
-## Notes
-
-The voice activity detector measures the raw microphone frame level locally. It does not record or store microphone audio.
+Run `gradle build`; the JAR is written to `build/libs/`.
