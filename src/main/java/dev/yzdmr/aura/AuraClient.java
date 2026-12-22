@@ -8,7 +8,6 @@ import net.minecraft.client.util.InputUtil;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.MathHelper;
-import org.joml.Vector3f;
 import org.lwjgl.glfw.GLFW;
 
 public final class AuraClient implements ClientModInitializer {
@@ -30,7 +29,7 @@ public final class AuraClient implements ClientModInitializer {
             float red = ((AuraConfig.rgb >> 16) & 255) / 255.0f;
             float green = ((AuraConfig.rgb >> 8) & 255) / 255.0f;
             float blue = (AuraConfig.rgb & 255) / 255.0f;
-            var effect = new DustParticleEffect(new Vector3f(red, green, blue), 1.15f);
+            var effect = new DustParticleEffect(AuraConfig.rgb, 1.15f);
             double radius = 0.62;
             for (int i = 0; i < 8; i++) {
                 double angle = (tick * 0.11) + (Math.PI * 2.0 * i / 8.0);
