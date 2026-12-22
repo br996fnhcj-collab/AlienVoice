@@ -2,6 +2,7 @@ package dev.yzdmr.alienvoice.client;
 
 import dev.yzdmr.alienvoice.network.AlienVoicePayloads;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.Minecraft;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -32,7 +33,8 @@ public final class VoiceStateClient {
     }
 
     public static boolean isSpeaking(int entityId) {
-        if (entityId == net.minecraft.client.Minecraft.getInstance().player?.getId()) {
+        Minecraft client = Minecraft.getInstance();
+        if (client.player != null && entityId == client.player.getId()) {
             return localSpeaking;
         }
         Long last = REMOTE_SPEAKERS.get(entityId);
@@ -45,9 +47,11 @@ public final class VoiceStateClient {
             localSpeaking = false;
         }
         if (localSpeaking != lastSentState || (localSpeaking && now - lastHeartbeatAt >= HEARTBEAT_MS)) {
-            ClientPlayNetworking.send(new AlienVoicePayloads.SpeakingC2S(localSpeaking));
-            lastSentState = localSpeaking;
-            lastHeartbeatAt = now;
+            if (ClientPlayNetworking.canSend(AlienVoicePayloads.SpeakingC2S.ID)) {
+                ClientPlayNetworking.send(new AlienVoicePayloads.SpeakingC2S(localSpeaking));
+                lastSentState = localSpeaking;
+                lastHeartbeatAt = now;
+            }
         }
         REMOTE_SPEAKERS.entrySet().removeIf(entry -> now - entry.getValue() > REMOTE_TIMEOUT_MS);
     }
