@@ -8,6 +8,7 @@ import net.minecraft.client.model.ModelTransform;
 import net.minecraft.client.model.TexturedModelData;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.RenderLayers;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.feature.FeatureRenderer;
 import net.minecraft.client.render.entity.feature.FeatureRendererContext;
@@ -18,7 +19,7 @@ import net.minecraft.util.Identifier;
 
 public final class AlienFeatureRenderer extends FeatureRenderer<PlayerEntityRenderState, PlayerEntityModel> {
     private static final Identifier WHITE_TEXTURE = Identifier.of("minecraft", "textures/misc/white.png");
-    private static final RenderLayer LAYER = RenderLayer.getEntitySolid(WHITE_TEXTURE);
+    private static final RenderLayer LAYER = RenderLayers.entitySolid(WHITE_TEXTURE);
 
     private static final int SKIN_GREEN = 0xFF55D477;
     private static final int BODY_GREEN = 0xFF4BC66E;
